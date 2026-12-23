@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: scala-app
+resources:
+- k8s/namespace.yaml
+- k8s/db.yaml
+- k8s/backend.yaml
+- k8s/frontend.yaml
+configMapGenerator:
+- name: frontend-html
+  files:
+  - frontend/index.html
+  - frontend/style.css
+- name: frontend-config
+  files:
+  - default.conf=nginx.conf
