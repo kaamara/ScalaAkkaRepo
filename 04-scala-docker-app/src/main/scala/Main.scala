@@ -1,5 +1,5 @@
 import java.sql.{Connection, DriverManager}
-import scala.util.Using
+import scala.util.{Try, Using}
 
 object Main extends cask.MainRoutes {
 
@@ -8,15 +8,30 @@ object Main extends cask.MainRoutes {
 
   override def debugMode: Boolean = false
 
-  private def withConnection[T](body: Connection => T): T =
+  DriverManager.setLoginTimeout(2)
+
+  private def connect[T](body: Connection => T): T =
     Using.resource(DriverManager.getConnection(sys.env("DB_URL"), sys.env("DB_USER"), sys.env("DB_PASSWORD")))(body)
 
-  withConnection(
+  private lazy val schema: Boolean = connect(
     _.createStatement().execute("CREATE TABLE IF NOT EXISTS messages (id SERIAL PRIMARY KEY, content TEXT NOT NULL)")
   )
 
+  private def withConnection[T](body: Connection => T): T = {
+    schema
+    connect(body)
+  }
+
   @cask.get("/")
   def hello(): String = "Backend gotowy!"
+
+  @cask.get("/health")
+  def health(): String = "OK"
+
+  @cask.get("/ready")
+  def ready(): cask.Response[String] =
+    if (Try(withConnection(_.isValid(1))).getOrElse(false)) cask.Response("READY")
+    else cask.Response("NOT READY", statusCode = 503)
 
   @cask.post("/add")
   def addMessage(req: cask.Request): cask.Response[String] =
