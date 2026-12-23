@@ -6,6 +6,7 @@ resources:
 - k8s/db.yaml
 - k8s/backend.yaml
 - k8s/frontend.yaml
+- k8s/ingress.yaml
 configMapGenerator:
 - name: frontend-html
   files:
