@@ -28,7 +28,6 @@ jobs:
     env:
       PROJECT: ${{ inputs.project }}
       IMAGE_NAME: ${{ inputs.image }}
-      # Push na Docker Hub tylko przy pushu do main i gdy są sekrety DOCKERHUB_USERNAME oraz DOCKERHUB_TOKEN.
       CAN_PUSH: ${{ github.event_name == 'push' && secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v7
@@ -36,7 +35,15 @@ jobs:
       - name: Testy i budowa obrazu
         run: docker build -t "$IMAGE_NAME:latest" -t "$IMAGE_NAME:$GITHUB_SHA" "$PROJECT"
 
-      # Uruchamia zbudowany obraz. Jeśli się nie uda, krok Push nie wykona się i broken obraz nie trafi na Docker Hub.
+      - name: Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ inputs.image }}:${{ github.sha }}
+          format: 'table'
+          exit-code: '1'
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+
       - name: Smoke test obrazu
         timeout-minutes: 5
         working-directory: ${{ inputs.project }}
