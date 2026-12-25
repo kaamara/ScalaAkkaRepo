@@ -61,9 +61,32 @@ jobs:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
 
+  manifests:
+    name: Sprawdzenie manifestow Kubernetes
+    needs: changes
+    if: needs.changes.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pobranie kodu
+        uses: actions/checkout@v7
+
+      - name: Sprawdzenie manifestow 03-http-api
+        if: contains(needs.changes.outputs.projects, '03-http-api')
+        run: |
+          docker run --rm -v "$PWD/03-http-api/k8s:/k8s:ro" \
+            ghcr.io/yannh/kubeconform:v0.8.0 -strict -summary /k8s
+
+      - name: Sprawdzenie manifestow 04-scala-docker-app
+        if: contains(needs.changes.outputs.projects, '04-scala-docker-app')
+        shell: bash
+        run: |
+          kubectl kustomize 04-scala-docker-app \
+            | docker run --rm -i ghcr.io/yannh/kubeconform:v0.8.0 -strict -summary
+
   ci-ok:
     name: ci-ok
-    needs: [changes, build]
+    needs: [changes, build, manifests]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -72,7 +95,9 @@ jobs:
         env:
           CHANGES: ${{ needs.changes.result }}
           BUILD: ${{ needs.build.result }}
+          MANIFESTS: ${{ needs.manifests.result }}
         run: |
-          echo "changes=$CHANGES build=$BUILD"
+          echo "changes=$CHANGES build=$BUILD manifests=$MANIFESTS"
           test "$CHANGES" = success
           test "$BUILD" = success || test "$BUILD" = skipped
+          test "$MANIFESTS" = success || test "$MANIFESTS" = skipped
