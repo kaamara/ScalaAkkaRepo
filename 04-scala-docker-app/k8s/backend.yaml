@@ -6,7 +6,7 @@ metadata:
   name: scala-app
   namespace: scala-app
 spec:
-  replicas: 1
+  replicas: jeden
   selector:
     matchLabels:
       app: scala-app
