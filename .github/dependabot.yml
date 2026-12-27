@@ -19,3 +19,4 @@ updates:
     ignore:
       - dependency-name: eclipse-temurin
         update-types: ["version-update:semver-major"]
+      - dependency-name: sbtscala/scala-sbt
