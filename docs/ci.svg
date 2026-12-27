@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 250" width="880" height="250" role="img" aria-label="Pipeline CI: pull request, build i sprawdzenie manifestów, ci-ok, merge, Docker Hub" font-family="'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect x="1" y="1" width="878" height="248" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="20" y="80" width="130" height="90" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="85" y="112" font-size="15" font-weight="600" fill="#0f172a">Pull request</text>
+<text x="85" y="130" font-size="12" fill="#475569">CI tylko dla</text>
+<text x="85" y="148" font-size="12" fill="#475569">zmienionych projektów</text>
+<rect x="195" y="25" width="205" height="105" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="297.5" y="55.5" font-size="15" font-weight="600" fill="#0f172a">Build</text>
+<text x="297.5" y="73.5" font-size="12" fill="#475569">docker build + testy</text>
+<text x="297.5" y="91.5" font-size="12" fill="#475569">Trivy: skan obrazu</text>
+<text x="297.5" y="109.5" font-size="12" fill="#475569">smoke test kontenera</text>
+<rect x="195" y="150" width="205" height="75" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="297.5" y="174.5" font-size="15" font-weight="600" fill="#0f172a">Manifesty</text>
+<text x="297.5" y="192.5" font-size="12" fill="#475569">helm lint</text>
+<text x="297.5" y="210.5" font-size="12" fill="#475569">kubeconform</text>
+<rect x="445" y="85" width="105" height="80" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="497.5" y="112" font-size="15" font-weight="600" fill="#0f172a">ci-ok</text>
+<text x="497.5" y="130" font-size="12" fill="#475569">wymagany</text>
+<text x="497.5" y="148" font-size="12" fill="#475569">do merge</text>
+<rect x="595" y="85" width="105" height="80" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="647.5" y="112" font-size="15" font-weight="600" fill="#0f172a">Merge</text>
+<text x="647.5" y="130" font-size="12" fill="#475569">main: CI rusza</text>
+<text x="647.5" y="148" font-size="12" fill="#475569">jeszcze raz</text>
+<rect x="745" y="85" width="115" height="80" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="802.5" y="112" font-size="15" font-weight="600" fill="#0f172a">Docker Hub</text>
+<text x="802.5" y="130" font-size="12" fill="#475569">tag = SHA</text>
+<text x="802.5" y="148" font-size="12" fill="#475569">commita</text>
+<path d="M150 125H172V78H193" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M150 125H172V188H193" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M400 78H422V125H443" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M400 188H422V125H443" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M550 125H593" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M700 125H743" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>
