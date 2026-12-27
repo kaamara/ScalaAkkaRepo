@@ -3,3 +3,6 @@ backend:
     repository: scala-docker-app
     tag: local
   replicas: 1
+db:
+  image: postgres:15-alpine
+  storage: 1Gi
