@@ -31,8 +31,7 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - ./frontend:/usr/share/nginx/html:ro
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
-
+      - ./chart/files/html:/usr/share/nginx/html:ro
+      - ./chart/files/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
 volumes:
   postgres-data:

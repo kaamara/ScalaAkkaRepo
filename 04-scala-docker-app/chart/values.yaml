@@ -6,3 +6,5 @@ backend:
 db:
   image: postgres:15-alpine
   storage: 1Gi
+frontend:
+  image: nginxinc/nginx-unprivileged:alpine

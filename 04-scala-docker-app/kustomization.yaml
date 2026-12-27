@@ -10,8 +10,8 @@ resources:
 configMapGenerator:
 - name: frontend-html
   files:
-  - frontend/index.html
-  - frontend/style.css
+  - chart/files/html/index.html
+  - chart/files/html/style.css
 - name: frontend-config
   files:
-  - default.conf=nginx.conf
+  - chart/files/nginx/default.conf
