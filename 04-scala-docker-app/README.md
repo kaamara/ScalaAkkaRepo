@@ -23,10 +23,9 @@ kind create cluster --config kind/cluster.yaml
 helm install traefik traefik --repo https://traefik.github.io/charts --version 43.3.1 -n traefik --create-namespace -f kind/traefik-values.yaml
 docker build -t scala-docker-app:local 04-scala-docker-app
 kind load docker-image scala-docker-app:local --name scala
-kubectl apply -f 04-scala-docker-app/k8s/namespace.yaml
+kubectl create namespace scala-app
 kubectl create secret generic db -n scala-app --from-literal=password=twoje-haslo
-kubectl apply -k 04-scala-docker-app
-kubectl rollout status deployment/scala-app -n scala-app
+helm install scala-app 04-scala-docker-app/chart -n scala-app --wait
 ```
 
 Aplikacja: http://localhost:8080. Hasło do bazy jest tylko w klastrze, nie w repo.
