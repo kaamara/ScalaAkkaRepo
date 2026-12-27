@@ -1,0 +1,10 @@
+backend:
+  image:
+    repository: scala-docker-app
+    tag: local
+  replicas: 1
+db:
+  image: postgres:15-alpine
+  storage: 1Gi
+frontend:
+  image: nginxinc/nginx-unprivileged:alpine

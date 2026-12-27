@@ -4,9 +4,8 @@ metadata:
   labels:
     app: scala-app
   name: scala-app
-  namespace: scala-app
 spec:
-  replicas: 1
+  replicas: {{ .Values.backend.replicas }}
   selector:
     matchLabels:
       app: scala-app
@@ -20,7 +19,7 @@ spec:
       securityContext:
         runAsNonRoot: true
       containers:
-      - image: scala-docker-app:local
+      - image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
         resources:
           requests:
             memory: "100Mi"
@@ -57,7 +56,6 @@ metadata:
   labels:
     app: scala-app
   name: scala-app
-  namespace: scala-app
 spec:
   ports:
   - port: 8081

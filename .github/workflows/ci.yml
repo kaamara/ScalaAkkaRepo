@@ -81,9 +81,9 @@ jobs:
         if: contains(needs.changes.outputs.projects, '04-scala-docker-app')
         shell: bash
         run: |
-          kubectl kustomize 04-scala-docker-app \
+          helm lint 04-scala-docker-app/chart
+          helm template scala-app 04-scala-docker-app/chart \
             | docker run --rm -i ghcr.io/yannh/kubeconform:v0.8.0 -strict -summary
-
   ci-ok:
     name: ci-ok
     needs: [changes, build, manifests]
