@@ -1,0 +1,5 @@
+backend:
+  image:
+    repository: scala-docker-app
+    tag: local
+  replicas: 1
