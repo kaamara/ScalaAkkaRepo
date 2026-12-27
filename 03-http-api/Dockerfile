@@ -1,4 +1,4 @@
-FROM sbtscala/scala-sbt:eclipse-temurin-jammy-17.0.10_7_1.9.9_2.13.13 AS build
+FROM sbtscala/scala-sbt:eclipse-temurin-jammy-22_36_1.10.4_3.5.2 AS build
 WORKDIR /build
 COPY build.sbt .
 COPY project/build.properties project/plugins.sbt project/
